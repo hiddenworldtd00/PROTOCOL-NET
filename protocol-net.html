@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PROTOCOL-NET | Hacker Tchadien</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --panel: #111827;
+      --panel-light: #1f2937;
+      --accent: #22d3ee;
+      --accent-2: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: rgba(34, 211, 238, 0.25);
+      --glow: 0 0 20px rgba(34, 211, 238, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Animated background grid */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(34, 211, 238, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+      z-index: 0;
+    }
+
+    header {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 60px 20px 30px;
+      background: radial-gradient(ellipse at center, rgba(34, 211, 238, 0.08) 0%, transparent 70%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    header h1 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      margin: 0;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 30px rgba(34, 211, 238, 0.4);
+    }
+
+    header p {
+      color: var(--text-muted);
+      margin-top: 10px;
+      font-size: 1.1rem;
+    }
+
+    header .badge {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(34, 211, 238, 0.08);
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11, 15, 25, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      overflow-x: auto;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 10px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      justify-content: center;
+      min-width: max-content;
+    }
+
+    nav button {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    nav button:hover,
+    nav button.active {
+      background: rgba(34, 211, 238, 0.12);
+      color: var(--accent);
+      border-color: var(--accent);
+      box-shadow: var(--glow);
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 30px 20px 80px;
+    }
+
+    .intro {
+      text-align: center;
+      margin-bottom: 40px;
+      padding: 30px;
+      border-radius: 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+    }
+
+    .intro h2 {
+      margin-top: 0;
+      color: var(--accent);
+    }
+
+    .protocol-section {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .protocol-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--glow);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card h2 .icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(34, 211, 238, 0.12);
+      font-size: 1.2rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+
+    .table th,
+    .table td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .table th {
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      background: rgba(34, 211, 238, 0.05);
+    }
+
+    .table tr:hover td {
+      background: rgba(34, 211, 238, 0.04);
+    }
+
+    .code-block {
+      background: #0a0d14;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      overflow-x: auto;
+      color: var(--text);
+      margin-top: 12px;
+    }
+
+    .code-block .comment { color: var(--text-muted); }
+    .code-block .keyword { color: var(--accent-2); }
+    .code-block .string { color: var(--success); }
+    .code-block .number { color: var(--warning); }
+
+    .btn {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #0b0f19;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(34, 211, 238, 0.25);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      margin-left: 10px;
+    }
+
+    .badge-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-right: 6px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .badge-green { background: rgba(52, 211, 153, 0.15); color: var(--success); border: 1px solid rgba(52, 211, 153, 0.3); }
+    .badge-yellow { background: rgba(251, 191, 36, 0.15); color: var(--warning); border: 1px solid rgba(251, 191, 36, 0.3); }
+    .badge-red { background: rgba(248, 113, 113, 0.15); color: var(--danger); border: 1px solid rgba(248, 113, 113, 0.3); }
+    .badge-blue { background: rgba(34, 211, 238, 0.12); color: var(--accent); border: 1px solid var(--border); }
+
+    .diagram {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+      padding: 20px;
+      background: var(--panel-light);
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+    }
+
+    .diagram .box {
+      padding: 12px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      text-align: center;
+      min-width: 110px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+    }
+
+    .diagram .arrow {
+      color: var(--accent);
+      font-size: 1.4rem;
+    }
+
+    .packet-row {
+      display: flex;
+      overflow-x: auto;
+      gap: 0;
+      margin: 16px 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .packet-field {
+      flex: 1;
+      min-width: 90px;
+      padding: 14px 8px;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      border-right: 1px solid var(--border);
+      background: var(--panel-light);
+    }
+
+    .packet-field:last-child { border-right: none; }
+
+    .terminal {
+      background: #05070a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      min-height: 160px;
+      color: var(--success);
+      white-space: pre-wrap;
+      overflow-wrap: break-word;
+    }
+
+    .terminal .line { display: block; margin-bottom: 4px; }
+    .terminal .cmd { color: var(--accent); }
+    .terminal .out { color: var(--text-muted); }
+    .terminal .ok { color: var(--success); }
+    .terminal .warn { color: var(--warning); }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: var(--panel-light);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .quiz-option:hover { border-color: var(--accent); }
+    .quiz-option.correct { border-color: var(--success); background: rgba(52, 211, 153, 0.1); }
+    .quiz-option.wrong { border-color: var(--danger); background: rgba(248, 113, 113, 0.1); }
+
+    .progress {
+      height: 6px;
+      background: var(--panel-light);
+      border-radius: 3px;
+      margin: 20px 0;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.5s ease;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      .card { padding: 18px; }
+      .diagram { flex-direction: column; }
+      .diagram .arrow { transform: rotate(90deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <header>
+    <h1>PROTOCOL-NET</h1>
+    <p>Maîtrisez les protocoles Internet en pratique</p>
+    <span class="badge">Créé par les Hacker Tchadien — Éducation Avancée</span>
+  </header>
+
+  <nav>
+    <ul>
+      <li><button class="active" onclick="showSection('intro')">Accueil</button></li>
+      <li><button onclick="showSection('osi')">Modèle OSI</button></li>
+      <li><button onclick="showSection('ethernet')">Ethernet</button></li>
+      <li><button onclick="showSection('ip')">IP / ICMP</button></li>
+      <li><button onclick="showSection('tcpudp')">TCP / UDP</button></li>
+      <li><button onclick="showSection('dns')">DNS</button></li>
+      <li><button onclick="showSection('http')">HTTP / HTTPS</button></li>
+      <li><button onclick="showSection('dhcp')">DHCP</button></li>
+      <li><button onclick="showSection('security')">Sécurité</button></li>
+      <li><button onclick="showSection('tools')">Outils</button></li>
+      <li><button onclick="showSection('quiz')">Quiz</button></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- ACCUEIL -->
+    <section id="intro" class="protocol-section active">
+      <div class="intro">
+        <h2>Bienvenue dans PROTOCOL-NET</h2>
+        <p>Cette application éducative vous permet de comprendre, visualiser et manipuler les principaux protocoles Internet de manière pratique et avancée.</p>
+        <p style="margin-top: 20px;">
+          <span class="badge-tag badge-blue">TCP/IP</span>
+          <span class="badge-tag badge-green">DNS</span>
+          <span class="badge-tag badge-yellow">HTTP/HTTPS</span>
+          <span class="badge-tag badge-red">TLS/SSL</span>
+          <span class="badge-tag badge-blue">DHCP</span>
+          <span class="badge-tag badge-green">ARP</span>
+          <span class="badge-tag badge-yellow">ICMP</span>
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2><span class="icon">🎯</span> Objectif pédagogique</h2>
+          <p>Apprendre comment les données voyagent sur Internet, de la couche physique jusqu'à la couche application, en passant par la sécurité.</p>
+        </div>
+        <div class="card">
+          <h2><span class="icon">🛠️</span> Approche pratique</h2>
+          <p>Chaque protocole est accompagné de diagrammes interactifs, de simulations et d'outils de manipulation en temps réel.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODÈLE OSI -->
+    <section id="osi" class="protocol-section">
+      <div class="card">
+        <h2><span class="icon">🏗️</span> Modèle OSI / TCP-IP</h2>
+        <p>Le modèle OSI divise les communications réseau en 7 couches. TCP/IP, le modèle réel d'Internet, en utilise 4.</p>
+        <table class="table">
+          <thead>
+            <tr><th>Couche OSI</th><th>Couche TCP/IP</th><th>Protocoles / Matériel</th><th>Unité</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>7. Application</td><td rowspan="3">Application</td><td>HTTP, HTTPS, DNS, FTP, SMTP, SSH</td><td>Données</td></tr>
+            <tr><td>6. Présentation</td><td>SSL/TLS, encodage, compression</td><td>Données</td></tr>
+            <tr><td>5. Session</td><td>NetBIOS, RPC, Sockets</td><td>Données</td></tr>
+            <tr><td>4. Transport</td><td>Transport</td><td>TCP, UDP</td><td>Segment / Datagramme</td></tr>
+            <tr><td>3. Réseau</td><td>Internet</td><td>IP, ICMP, ARP, OSPF, BGP</td><td>Paquet</td></tr>
+            <tr><td>2. Liaison</td><td rowspan="2">Accès réseau</td><td>Ethernet, Wi-Fi, PPP, Switch</td><td>Trame</td></tr>
+            <tr><td>1. Physique</td><td>Câbles, fibres, ondes radio, hubs</td><td>Bits</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2><span class="icon">📦</span> Encapsulation des données</h2>
+        <div class="diagram">
+          <div class="box">Données<br><small>Application</small></div>
+          <span class="arrow">→</span>
+          <div class="box">Segment TCP<br><small>Transport</small></div>
+          <span class="arrow">→</span>
+          <div class="box">Paquet IP<br><small>Réseau</small></div>
+          <span class="arrow">→</span>
+          <div class="box">Trame Ethernet<br><small>Liaison</small></div>
+          <span class="arrow">→</span>
+          <div class="box">Bits<br><small>Physique</small></div>
+        </div>
+        <p style="text-align: center; color: var(--text-muted);">Chaque couche ajoute ses propres en-têtes (et parfois en-queue) pour transporter l'information.</p>
+      </div>
+    </section>
+
+    <!-- ETHERNET / ARP -->
+    <section id="ethernet" class="protocol-section">
+      <div class="card">
+        <h2><span class="icon">🔌</span> Ethernet (Couche 2)</h2>
+        <p>Ethernet est la technologie de liaison de données la plus répandue sur les réseaux locaux (LAN). Elle utilise les adresses MAC pour identifier les appareils.</p>
+
+        <h3 style="color: var(--accent-2);">Structure d'une trame Ethernet II</h3>
+        <div class="packet-row">
+          <div class="packet-field">Préambule<br>7 octets</div>
+          <div class="packet-field">SFD<br>1 octet</div>
+          <div class="packet-field">MAC Dest<br>6 octets</div>
+          <div class="packet-field">MAC Src<br>6 octets</div>
+          <div class="packet-field">EtherType<br>2 octets</div>
+          <div class="packet-field">Payload<br>46-1500</div>
+          <div class="packet-field">FCS<br>4 octets</div>
+        </div>
+
+        <div class="code-block">
+<span class="comment"># Générer une adresse MAC aléatoire</span>
+<span class="keyword">import</span> random
+mac = <span class="string">":"</span>.join([<span class="string">"%02x"</span> % random.randint(<span class="number">0</span>, <span class="number">255</span>) <span class="keyword">for</span> _ <span class="keyword">in</span> range(<span class="number">6</span>)])
+print(mac)  <span class="comment"># Exemple: a4:5e:60:3b:12:8f</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span class="icon">🗺️</span> ARP - Address Resolution Protocol</h2>
+        <p>ARP permet de trouver l'adresse MAC correspondant à une adresse IP sur un réseau local.</p>
+        <div class="diagram">
+          <div class="box">PC1<br>192.168.1.10</div>
+          <span class="arrow">ARP Request →</span>
+          <div class="box">Broadcast<br>Qui a 192.168.1.1 ?</div>
+          <span class="arrow">← ARP Reply</span>
+          <div class="box">Routeur<br>192.168.1.1</div>
+        </div>
+        <button class="btn" onclick="simulateARP()">Simuler une requête ARP</button>
+        <div id="arp-terminal" class="terminal" style="margin-top: 16px;">Cliquez sur le bouton pour lancer la simulation.</div>
+      </div>
+    </section>
+
+    <!-- IP / ICMP -->
+    <section id="ip" class="protocol-section">
+      <div class="card">
+        <h2><span class="icon">🌐</span> IPv4 - Internet Protocol</h2>
+        <p>IP est responsable de l'adressage et du routage des paquets entre les réseaux.</p>
+
+        <h3 style="color: var(--accent-2);">En-tête IPv4 (20 octets minimum)</h3>
+        <div class="packet-row">
+          <div class="packet-field">Version<br>4 bits</div>
+          <div class="packet-field">IHL<br>4 bits</div>
+          <div class="packet-field">TOS<br>8 bits</div>
+          <div class="packet-field">Total Length<br>16 bits</div>
+          <div class="packet-field">ID<br>16 bits</div>
+          <div class="packet-field">Flags<br>3 bits</div>
+          <div class="packet-field">Offset<br>13 bits</div>
+          <div class="packet-field">TTL<br>8 bits</div>
+          <div class="packet-field">Protocol<br>8 bits</div>
+          <div class="packet-field">Checksum<br>16 bits</div>
+          <div class="packet-field">IP Src<br>32 bits</div>
+          <div class="packet-field">IP Dst<br>32 bits</div>
+        </div>
+
+        <div class="code-block">
+<span class="comment"># Convertir une IP en binaire</span>
+ip = <span class="string">"192.168.1.10"</span>
+binaire = <span class="string">"."</span>.join([bin(int(x))[<span class="number">2</span>:].zfill(<span class="number">8</span>) <span class="keyword">for</span> x <span class="keyword">in</span> ip.split(<span class="string">'.'</span>)])
+print(binaire)
+<span class="comment"># Résultat: 11000000.10101000.00000001.00001010</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span class="icon">📡</span> ICMP - Ping</h2>
+        <p>ICMP (Internet Control Message Protocol) est utilisé pour envoyer des messages de contrôle et d'erreur, notamment via la commande <code>ping</code>.</p>
+
+        <div class="grid-2">
+          <div>
+            <h4>Types ICMP communs</h4>
+            <ul>
+              <li><span class="badge-tag badge-blue">Type 0</span> Echo Reply</li>
+              <li><span class="badge-tag badge-blue">Type 8</span> Echo Request</li>
+              <li><span class="badge-tag badge-yellow">Type 3</span> Destination Unreachable</li>
+              <li><span class="badge-tag badge-yellow">Type 11</span> Time Exceeded</li>
+              <li><span class="badge-tag badge-red">Type 5</span> Redirect</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Simulateur de ping</h4>
+            <input type="text" id="ping-target" placeholder="google.com" value="google.com" style="padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel-light); color: var(--text); width: 100%; margin-bottom: 10px;">
+            <button class="btn" onclick="simulatePing()">Lancer le ping</button>
+          </div>
+        </div>
+        <div id="ping-terminal" class="terminal" style="margin-top: 16px;">En attente de lancement...</div>
+      </div>
+    </section>
+
+    <!-- TCP / UDP -->
+    <section id="tcpudp" class="protocol-section">
+      <div class="card">
+        <h2><span class="icon">🔐</span> TCP - Three-Way Handshake</h2>
+        <p>TCP établit une connexion fiable en trois étapes avant de transmettre des données.</p>
+        <div class="diagram">
+          <div class="box">Client<br>SYN Seq=100</div>
+          <span class="arrow">→</span>
+          <div class="box">Serveur<br>SYN-ACK Seq=200<br>Ack=101</div>
+          <span class="arrow">→</span>
+          <div class="box">Client<br>ACK Seq=101<br>Ack=201</div>
+        </div>
+        <p style="text-align: center;">Après ces 3 messages, la connexion est établie et les données peuvent circuler de manière fiable.</p>
+        <button class="btn" onclick="simulateHandshake()">Rejouer le handshake</button>
+        <div id="tcp-terminal" class="terminal" style="margin-top: 16px;">Cliquez pour rejouer la poignée de main TCP.</div>
+      </div>
+
+      <div class="card">
+        <h2><span class="icon">⚡</span> TCP vs UDP</h2>
+        <table class="table">
+          <thead>
+            <tr><th>Aspect</th><th>TCP</th><th>UDP</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Connexion</td><td>Orientée connexion</td><td>Sans connexion</td></tr>
+            <tr><td>Fiabilité</td><td>Fiable (ACK, retransmission)</td><td>Non fiable</td></tr>
+            <tr><td>Ordre</td><td>Garanti</td><td>Non garanti</td></tr>
+            <tr><td>Vitesse</td><td>Plus lent</td><td>Rapide</td></tr>
+            <tr><td>Usage</td><td>HTTP, HTTPS, SSH, FTP</td><td>DNS, VoIP, streaming, jeux</td></tr>
+            <tr><td>En-tête</td><td>20-60 octets</td><td>8 octets</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2><span class="icon">🔢</span> Ports courants</h2>
+        <table class="table">
+          <thead><tr><th>Port</th><th>Protocole</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td>20/21</td><td>FTP</td><td>Transfert de fichiers</td></tr>
+            <tr><td>22</td><td>SSH</td><td>Shell sécurisé</td></tr>
+            <tr><td>25</td><td>SMTP</td><td>Envoi d'emails</td></tr>
+            <tr><td>53</td><td>DNS</td><td>Résolution de noms</td></tr>
+            <tr><td>80</td><td>HTTP</td><td>Web non sécurisé</td></tr>
+            <tr><td>110</td><td>POP3</td><td>Récupération emails</td></tr>
+            <tr><td>143</td><td>IMAP</td><td>Emails avancés</td></tr>
+            <tr><td>443</td><td>HTTPS</td><td>Web sécurisé (TLS)</td></tr>
+            <tr><td>3306</td><td>MySQL</td><td>Base de données</td></tr>
+            <tr><td>3389</td><td>RDP</td><td>Bureau à distance Windows</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- DNS -->
+    <section id="dns" class="protocol-section">
+      <div class="card">
+        <h2><span class="icon">📘</span> DNS - Domain Name System</h2>
+        <p>Le DNS est l'annuaire d'Internet. Il traduit les noms de domaine lisibles par l'homme en adresses IP compréhensibles par les machines.</p>
+
+        <div class="diagram">
+          <div class="box">Client</div>
+          <span class="arrow">→</span>
+          <div class="box">Résolveur<br>récursif</div>
+          <span class="arrow">→</span>
+          <div class="box">Racine<br>(.)</div>
+          <span class="arrow">→</span>
+          <div class="box">TLD<br>(.com)</div>
+          <span class="arrow">→</span>
+          <div class="box">Autoritaire<br>google.com</div>
+        </div>
+
+        <h3 style="color: var(--accent-2);">Types d'enregistrements DNS</h3>
+        <table class="table">
+          <thead><tr><th>Type</th><th>Fonction</th></tr></thead>
+          <tbody>
+            <tr><td>A</td><td>Adresse IPv4</td></tr>
+            <tr><td>AAAA</td><td>Adresse IPv6</td></tr>
+            <tr><td>CNAME</td><td>Alias vers un autre nom</td></tr>
+            <tr><td>MX</td><td>Serveur de messagerie</td></tr>
+            <tr><td>NS</td><td>Serveur de noms autoritaire</td></tr>
+            <tr><td>TXT</td><td>Texte (SPF, DKIM, DMARC)</td></tr>
+            <tr><td>SOA</td><td>Start of Authority</td></tr>
+          </tbody>
+        </table>
+
+        <h3 style="color: var(--accent-2);">Résolution DNS en direct</h3>
+        <input type="text" id="dns-input" value="google.com" style="padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel-light); color: var(--text); width: 260px;">
+        <button class="btn" onclick="resolveDNS()" style="margin-left: 10px;">Résoudre</button>
+        <div id="dns-result" class="terminal" style="margin-top: 16px;">Entrez un domaine et cliquez sur Résoudre.</div>
+      </div>
+    </section>
+
+    <!-- HTTP / HTTPS -->
+    <section id="http" class="protocol-section">
+      <div class="card">
+        <h2><span class="icon">🌍</span> HTTP / HTTPS</h2>
+        <p>HTTP (HyperText Transfer Protocol) est le protocole fondamental du Web. HTTPS ajoute une couche de chiffrement TLS/SSL.</p>
+
+        <h3 style="color: var(--accent-2);">Requête HTTP brute</h3>
+        <div class="code-block">
+<span class="keyword">GET</span> /index.html <span class="keyword">HTTP/1.1</span>
+Host: www.example.com
+User-Agent: PROTOCOL-NET/1.0
+Accept: text/html
+Connection: close
+
+        </div>
+
+        <h3 style="color: var(--accent-2);">Réponse HTTP</h3>
+        <div class="code-block">
+<span class="keyword">HTTP/1.1</span> <span class="number">200</span> OK
+Content-Type: text/html
+Content-Length: <span class="number">1234</span>
+
+&lt;!DOCTYPE html&gt;...
+        </div>
+
+        <h3 style="color: var(--accent-2);">Codes de statut HTTP</h3>
+        <div class="grid-2">
+          <div>
+            <span class="badge-tag badge-green">2xx Succès</span>
+            <ul>
+              <li>200 OK</li>
+              <li>201 Created</li>
+              <li>204 No Content</li>
+            </ul>
+          </div>
+          <div>
+            <span class="badge-tag badge-yellow">3xx Redirection</span>
+            <ul>
+              <li>301 Moved Permanently</li>
+              <li>302 Found</li>
+              <li>304 Not Modified</li>
+            </ul>
+          </div>
+          <div>
+            <span class="badge-tag badge-red">4xx Client</span>
+            <ul>
+              <li>400 Bad Request</li>
+              <li>401 Unauthorized</li>
+              <li>403 Forbidden</li>
+              <li>404 Not Found</li>
+            </ul>
+          </div>
+          <div>
+            <span class="badge-tag badge-red">5xx Serveur</span>
+            <ul>
+              <li>500 Internal Server Error</li>
+              <li>502 Bad Gateway</li>
+              <li>503 Service Unavailable</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DHCP -->
+    <section id="dhcp" class="protocol-section">
+      <div class="card">
+        <h2><span class="icon">🎫</span> DHCP - Dynamic Host Configuration Protocol</h2>
+        <p>DHCP attribue automatiquement une configuration IP aux appareils qui se connectent à un réseau.</p>
+
+        <h3 style="color: var(--accent-2);">Processus DORA</h3>
+        <div class="diagram">
+          <div class="box">Discover<br>Broadcast</div>
+          <span class="arrow">→</span>
+          <div class="box">Offer<br>IP proposée</div>
+          <span class="arrow">→</span>
+          <div class="box">Request<br>Acceptation</div>
+          <span class="arrow">→</span>
+          <div class="box">Acknowledge<br>Bail confirmé</div>
+        </div>
+
+        <h3 style="color: var(--accent-2);">Paramètres fournis par DHCP</h3>
+        <ul>
+          <li><strong>Adresse IP :</strong> identifiant unique sur le réseau</li>
+          <li><strong>Masque de sous-réseau :</strong> délimite le réseau local</li>
+          <li><strong>Passerelle par défaut :</strong> sortie vers Internet</li>
+          <li><strong>Serveurs DNS :</strong> résolution de noms</li>
+          <li><strong>Durée du bail :</strong> temps d'utilisation de l'IP</li>
+        </ul>
+        <button class="btn" onclick="simulateDHCP()">Simuler un bail DHCP</button>
+        <div id="dhcp-terminal" class="terminal" style="margin-top: 16px;">Cliquez pour simuler l'attribution DHCP.</div>
+      </div>
+    </section>
+
+    <!-- SÉCURITÉ -->
+    <section id="security" class="protocol-section">
+      <div class="card">
+        <h2><span class="icon">🔒</span> TLS / SSL</h2>
+        <p>TLS (Transport Layer Security) chiffre les communications et authentifie les serveurs grâce aux certificats.</p>
+
+        <h3 style="color: var(--accent-2);">Poignée de main TLS simplifiée</h3>
+        <div class="diagram">
+          <div class="box">ClientHello<br>+ cipher suites</div>
+          <span class="arrow">→</span>
+          <div class="box">ServerHello<br>+ certificat</div>
+          <span class="arrow">→</span>
+          <div class="box">Vérification<br>+ échange clés</div>
+          <span class="arrow">→</span>
+          <div class="box">Finished<br>Communication chiffrée</div>
+        </div>
+
+        <h3 style="color: var(--accent-2);">Fonctions de hachage</h3>
+        <div class="code-block">
+<span class="comment"># Exemple de hashage SHA-256</span>
+<span class="keyword">import</span> hashlib
+texte = <span class="string">"PROTOCOL-NET"</span>
+sha256 = hashlib.sha256(texte.encode()).hexdigest()
+print(sha256)
+        </div>
+
+        <div class="grid-2" style="margin-top: 16px;">
+          <div>
+            <h4>Encodage Base64</h4>
+            <p>Utilisé pour représenter des données binaires en texte (JWT, emails, certificats).</p>
+          </div>
+          <div>
+            <h4>URL-Encoding</h4>
+            <p>Transforme les caractères spéciaux pour les rendre compatibles avec les URLs.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span class="icon">🛡️</span> Concepts de sécurité réseau</h2>
+        <table class="table">
+          <thead><tr><th>Concept</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td>Firewall</td><td>Filtre le trafic entrant/sortant</td></tr>
+            <tr><td>VPN</td><td>Tunnel chiffré entre deux réseaux</td></tr>
+            <tr><td>NAT</td><td>Translation d'adresses privées vers publique</td></tr>
+            <tr><td>Proxy</td><td>Intermédiaire pour les requêtes clients</td></tr>
+            <tr><td>IDS/IPS</td><td>Détection/prévention d'intrusions</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- OUTILS -->
+    <section id="tools" class="protocol-section">
+      <div class="card">
+        <h2><span class="icon">🧮</span> Calculateur de sous-réseau</h2>
+        <p>Entrez un réseau CIDR pour obtenir ses caractéristiques.</p>
+        <input type="text" id="cidr-input" value="192.168.1.0/24" style="padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel-light); color: var(--text); width: 260px;">
+        <button class="btn" onclick="calculateSubnet()" style="margin-left: 10px;">Calculer</button>
+        <div id="subnet-result" class="terminal" style="margin-top: 16px;">En attente...</div>
+      </div>
+
+      <div class="card">
+        <h2><span class="icon">🔧</span> Constructeur de paquet</h2>
+        <p>Simulez l'encapsulation d'un paquet réseau.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 16px;">
+          <input type="text" id="pkt-src" value="192.168.1.10" placeholder="IP source" style="padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel-light); color: var(--text);">
+          <input type="text" id="pkt-dst" value="142.250.185.78" placeholder="IP destination" style="padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel-light); color: var(--text);">
+          <input type="number" id="pkt-dport" value="443" placeholder="Port dest" style="padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel-light); color: var(--text);">
+          <select id="pkt-proto" style="padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel-light); color: var(--text);">
+            <option value="TCP">TCP</option>
+            <option value="UDP">UDP</option>
+          </select>
+        </div>
+        <input type="text" id="pkt-data" value="Hello Internet" placeholder="Payload" style="padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel-light); color: var(--text); width: 100%; margin-bottom: 16px;">
+        <button class="btn" onclick="buildPacket()">Construire le paquet</button>
+        <div id="packet-result" class="terminal" style="margin-top: 16px;">Remplissez les champs et cliquez sur Construire.</div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz" class="protocol-section">
+      <div class="card">
+        <h2><span class="icon">🎓</span> Quiz des Protocoles</h2>
+        <div class="progress"><div id="quiz-progress" class="progress-bar"></div></div>
+        <div id="quiz-container">
+          <p id="quiz-question" style="font-size: 1.1rem; font-weight: 600;">Chargement...</p>
+          <div id="quiz-options"></div>
+          <p id="quiz-score" style="margin-top: 16px; color: var(--text-muted);"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    PROTOCOL-NET — Créé par les Hacker Tchadien — Pour l'éducation réseau en pratique
+  </footer>
+
+  <script>
+    // Navigation
+    function showSection(id) {
+      document.querySelectorAll('.protocol-section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function randMac() {
+      return Array.from({length: 6}, () => Math.floor(Math.random()*256).toString(16).padStart(2,'0')).join(':');
+    }
+
+    function simulateARP() {
+      const ip = '192.168.1.1';
+      const mac = randMac();
+      const t = document.getElementById('arp-terminal');
+      t.innerHTML = '';
+      const lines = [
+        {cls:'cmd', txt:`PC> arp -a ${ip}`},
+        {cls:'out', txt:`Requête ARP broadcast : Qui a ${ip} ?`},
+        {cls:'out', txt:`Réponse ARP unicast : ${ip} est à ${mac}`},
+        {cls:'ok', txt:`Table ARP mise à jour : ${ip} <-> ${mac}`}
+      ];
+      lines.forEach((l, i) => {
+        setTimeout(() => {
+          const span = document.createElement('span');
+          span.className = 'line ' + l.cls;
+          span.textContent = l.txt;
+          t.appendChild(span);
+        }, i * 600);
+      });
+    }
+
+    function simulatePing() {
+      const target = document.getElementById('ping-target').value || 'google.com';
+      const t = document.getElementById('ping-terminal');
+      t.innerHTML = '';
+      const lines = [
+        {cls:'cmd', txt:`> ping ${target} -c 4`},
+        {cls:'out', txt:`Envoi de 32 octets vers ${target}...`}
+      ];
+      for (let i=1; i<=4; i++) {
+        lines.push({cls:'ok', txt:`Réponse de ${target}: octets=32 temps=${(Math.random()*60+10).toFixed(1)}ms TTL=${Math.floor(Math.random()*80+50)}`});
+      }
+      lines.push({cls:'ok', txt:`Statistiques : 4 envoyés, 4 reçus, 0% perte`});
+      lines.forEach((l, i) => {
+        setTimeout(() => {
+          const span = document.createElement('span');
+          span.className = 'line ' + l.cls;
+          span.textContent = l.txt;
+          t.appendChild(span);
+        }, i * 500);
+      });
+    }
+
+    function simulateHandshake() {
+      const t = document.getElementById('tcp-terminal');
+      t.innerHTML = '';
+      const lines = [
+        {cls:'out', txt:'[Client]  -- SYN  seq=100 -------------------->  [Serveur]'},
+        {cls:'out', txt:'[Client]  <----- SYN-ACK seq=200 ack=101 ----  [Serveur]'},
+        {cls:'out', txt:'[Client]  -- ACK  seq=101 ack=201 ---------->  [Serveur]'},
+        {cls:'ok', txt:'Connexion TCP établie. État: ESTABLISHED'}
+      ];
+      lines.forEach((l, i) => {
+        setTimeout(() => {
+          const span = document.createElement('span');
+          span.className = 'line ' + l.cls;
+          span.textContent = l.txt;
+          t.appendChild(span);
+        }, i * 900);
+      });
+    }
+
+    async function resolveDNS() {
+      const domain = document.getElementById('dns-input').value || 'google.com';
+      const out = document.getElementById('dns-result');
+      out.textContent = `Résolution DNS de ${domain}...\n`;
+      try {
+        const res = await fetch(`https://dns.google/resolve?name=${domain}&type=A`);
+        const data = await res.json();
+        if (data.Answer) {
+          out.textContent += `Type A (IPv4):\n`;
+          data.Answer.forEach(a => out.textContent += `  -> ${a.data}\n`);
+        } else {
+          out.textContent += 'Aucune réponse A trouvée.';
+        }
+        const res6 = await fetch(`https://dns.google/resolve?name=${domain}&type=AAAA`);
+        const data6 = await res6.json();
+        if (data6.Answer) {
+          out.textContent += `Type AAAA (IPv6):\n`;
+          data6.Answer.forEach(a => out.textContent += `  -> ${a.data}\n`);
+        }
+      } catch (e) {
+        out.textContent += `Erreur: ${e.message}\nSimulation: ${domain} -> 142.250.185.78`;
+      }
+    }
+
+    function simulateDHCP() {
+      const t = document.getElementById('dhcp-terminal');
+      const ip = `192.168.1.${Math.floor(Math.random()*253)+2}`;
+      t.innerHTML = '';
+      const lines = [
+        {cls:'cmd', txt:'[Client] DHCP Discover (broadcast)'},
+        {cls:'out', txt:'[Serveur] DHCP Offer : IP proposée ' + ip},
+        {cls:'out', txt:'[Client] DHCP Request : accepte ' + ip},
+        {cls:'ok', txt:'[Serveur] DHCP ACK : bail confirmé'},
+        {cls:'ok', txt:`Configuration attribuée :\n  IP: ${ip}\n  Masque: 255.255.255.0\n  Gateway: 192.168.1.1\n  DNS: 8.8.8.8, 8.8.4.4\n  Bail: 86400s`}
+      ];
+      lines.forEach((l, i) => {
+        setTimeout(() => {
+          const span = document.createElement('span');
+          span.className = 'line ' + l.cls;
+          span.textContent = l.txt;
+          t.appendChild(span);
+        }, i * 700);
+      });
+    }
+
+    function calculateSubnet() {
+      const cidr = document.getElementById('cidr-input').value || '192.168.1.0/24';
+      const out = document.getElementById('subnet-result');
+      try {
+        const [ip, bits] = cidr.split('/');
+        const parts = ip.split('.').map(Number);
+        const mask = parseInt(bits);
+        const totalHosts = Math.pow(2, 32 - mask);
+        const usable = totalHosts > 2 ? totalHosts - 2 : totalHosts;
+        const netmaskParts = [];
+        for (let i=0; i<4; i++) {
+          const n = Math.max(0, Math.min(8, mask - i*8));
+          netmaskParts.push(256 - Math.pow(2, 8-n));
+        }
+        const wildcardParts = netmaskParts.map(x => 255 - x);
+        const networkParts = parts.map((p,i) => p & netmaskParts[i]);
+        const broadcastParts = networkParts.map((p,i) => p | wildcardParts[i]);
+        const first = [...networkParts]; first[3] += 1;
+        const last = [...broadcastParts]; last[3] -= 1;
+        const firstByte = networkParts[0];
+        const ipClass = firstByte < 128 ? 'A' : firstByte < 192 ? 'B' : 'C';
+        out.textContent = `Réseau: ${networkParts.join('.')}/${mask}\n`;
+        out.textContent += `Masque: ${netmaskParts.join('.')}\n`;
+        out.textContent += `Wildcard: ${wildcardParts.join('.')}\n`;
+        out.textContent += `Première IP: ${first.join('.')}\n`;
+        out.textContent += `Dernière IP: ${last.join('.')}\n`;
+        out.textContent += `Broadcast: ${broadcastParts.join('.')}\n`;
+        out.textContent += `Hôtes utilisables: ${usable}\n`;
+        out.textContent += `Classe: ${ipClass}`;
+      } catch (e) {
+        out.textContent = 'CIDR invalide. Exemple: 192.168.1.0/24';
+      }
+    }
+
+    function buildPacket() {
+      const src = document.getElementById('pkt-src').value;
+      const dst = document.getElementById('pkt-dst').value;
+      const dport = document.getElementById('pkt-dport').value;
+      const proto = document.getElementById('pkt-proto').value;
+      const data = document.getElementById('pkt-data').value;
+      const out = document.getElementById('packet-result');
+      const overhead = 14 + 20 + (proto === 'TCP' ? 20 : 8);
+      const total = overhead + new TextEncoder().encode(data).length;
+      out.textContent = `[ETH] ${randMac()} -> ${randMac()} | EtherType 0x0800\n`;
+      out.textContent += `[IP]  ${src} -> ${dst} | TTL=64 | Protocol=${proto}\n`;
+      out.textContent += `[${proto}] Port source=${Math.floor(Math.random()*40000)+20000} -> ${dport} | Flags=${proto==='TCP'?'SYN':'N/A'}\n`;
+      out.textContent += `[DATA] ${data}\n`;
+      out.textContent += `Taille totale estimée: ${total} octets (overhead: ${overhead})`;
+    }
+
+    // Quiz
+    const questions = [
+      {q:"Quel protocole traduit un nom de domaine en IP ?", a:"DNS", options:["DNS","DHCP","ARP","HTTP"]},
+      {q:"Quel protocole est fiable et orienté connexion ?", a:"TCP", options:["TCP","UDP","ICMP","IP"]},
+      {q:"Quel est le port par défaut de HTTPS ?", a:"443", options:["80","443","22","53"]},
+      {q:"Quel protocole attribue automatiquement une IP ?", a:"DHCP", options:["DNS","DHCP","NAT","FTP"]},
+      {q:"Quelle couche OSI gère les adresses MAC ?", a:"Liaison", options:["Physique","Liaison","Réseau","Transport"]},
+      {q:"Quel message ICMP est envoyé par ping ?", a:"Echo Request", options:["Echo Request","Redirect","Time Exceeded","Destination Unreachable"]},
+      {q:"Quel algorithme de hachage est recommandé ?", a:"SHA-256", options:["MD5","SHA-1","SHA-256","CRC32"]},
+      {q:"Quel protocole chiffre HTTP ?", a:"TLS", options:["TCP","TLS","ARP","DNS"]}
+    ];
+
+    let currentQ = 0;
+    let score = 0;
+
+    function renderQuiz() {
+      const q = questions[currentQ];
+      document.getElementById('quiz-question').textContent = `${currentQ + 1}/${questions.length}. ${q.q}`;
+      const opts = document.getElementById('quiz-options');
+      opts.innerHTML = '';
+      q.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-option';
+        btn.textContent = opt;
+        btn.onclick = () => answer(opt, btn);
+        opts.appendChild(btn);
+      });
+      document.getElementById('quiz-score').textContent = `Score: ${score}/${questions.length}`;
+      document.getElementById('quiz-progress').style.width = `${(currentQ / questions.length) * 100}%`;
+    }
+
+    function answer(val, btn) {
+      const q = questions[currentQ];
+      const buttons = document.querySelectorAll('.quiz-option');
+      buttons.forEach(b => {
+        if (b.textContent === q.a) b.classList.add('correct');
+      });
+      if (val === q.a) {
+        score++;
+        btn.classList.add('correct');
+      } else {
+        btn.classList.add('wrong');
+      }
+      document.getElementById('quiz-score').textContent = `Score: ${score}/${questions.length}`;
+      setTimeout(() => {
+        currentQ++;
+        if (currentQ < questions.length) {
+          renderQuiz();
+        } else {
+          document.getElementById('quiz-progress').style.width = '100%';
+          document.getElementById('quiz-question').textContent = `Quiz terminé ! Score final: ${score}/${questions.length}`;
+          document.getElementById('quiz-options').innerHTML = `<button class="btn" onclick="resetQuiz()">Rejouer</button>`;
+        }
+      }, 1200);
+    }
+
+    function resetQuiz() {
+      currentQ = 0;
+      score = 0;
+      renderQuiz();
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
